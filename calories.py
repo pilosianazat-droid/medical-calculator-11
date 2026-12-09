@@ -67,6 +67,10 @@ if __name__ == "__main__":
         kcal_per_100g = read_positive_number("Ккал на 100 г: ")
         products.append((name, mass, kcal_per_100g))
 
+        kcal = calculate_product_calories(mass, kcal_per_100g)
+        subtotal = calculate_total_calories(products)
+        print(f"{name}: {kcal:.1f} ккал, итого пока: {subtotal:.1f} ккал")
+
     if not products:
         print("\nНе введено ни одного продукта")
     else:
@@ -78,3 +82,7 @@ if __name__ == "__main__":
         total = calculate_total_calories(products)
 
         print(f"\nСуммарная калорийность: {total:.1f} ккал")
+
+    # При запуске двойным щелчком в Windows окно консоли закрывается
+    # сразу после завершения программы, поэтому ждём нажатия Enter.
+    input("\nНажмите Enter, чтобы выйти...")
